@@ -1,4 +1,4 @@
-# PRD: Dojo (working name)
+# PRD: SkillForge
 
 ## Problem
 My learning is spread across too many tabs, and I lose track of what to do next.
@@ -54,16 +54,57 @@ The path is the suggested order. No advanced ML math in V1.
 - V1 fills three patterns. The others show "coming soon".
 
 ## Screens
-1. Home: "Continue" card, seven track cards with progress, review list.
-2. Track: ordered topics with status (new, learning, done).
-3. Topic: Learn, Play, Practice.
+
+### Navigation
+
+- Put the SkillForge logo at the top of the left sidebar. Show Dashboard, Review with a due count, and Progress. Keep Settings and the light/dark toggle at the bottom.
+- Highlight the current page. On desktop, collapse the sidebar to icons with accessible labels. On phones, open it as a slide-out menu. Support closing it with Escape, the close button, or a tap outside.
+- In M1, Review, Progress, and Settings can show “Coming soon” with a way back to Dashboard. The theme toggle works from M1.
+
+### Dashboard
+
+The first screen should make the next lesson easy to find. Keep this reading order:
+
+1. **Header.** Show today’s local date, a large time-based greeting such as “Good evening, AA”, and a small study streak on the right. Use a rounded blue pixel-sky background with halftone dots, clouds, and a small floating robot. Keep the text clear in both themes. Reduce the robot’s travel on phones and stop the animation when reduced motion is enabled.
+2. **Daily message and Continue.** Under the greeting, show one short message for the day, then a prominent button labeled `Continue: <lesson>`. The prototype uses “Continue: Two pointers”. The button opens that lesson directly.
+3. **Your tracks.** Show all seven track cards in a grid with three columns on desktop, two on tablet, and one on phone. The Review badge in the sidebar shows how many items are due. The list lives on the Review page.
+
+M1 uses sample lessons, progress, a five-day streak, and three reviews due. The greeting and date use the device clock.
+
+### Track cards
+
+Use equal-size cards with rounded corners, subtle borders, and neutral backgrounds. Make the entire card clickable and keyboard accessible, with gentle hover feedback and a visible focus ring. Use color as an accent in the illustration and progress bar. Draw the small visuals with inline SVG or CSS.
+
+Each card shows, from top to bottom:
+
+1. A subject illustration.
+2. The track name as the largest text.
+3. Three or four topic chips. If topics are hidden, show the remaining count in a chip. For Math for ML, show Algebra, Trigonometry, Calculus, and “+2” for Linear algebra and Probability.
+4. A small `Next: <current lesson>` line.
+5. A progress bar and matching text such as “4 of 12 topics”.
+
+| Track | Visual | Topic chip examples | Accent |
+|---|---|---|---|
+| DSA | Array with L and R pointers | Two pointers, Sliding window, Binary search, Trees | Blue |
+| Math for ML | Graph with axes and a line | Algebra, Trigonometry, Calculus, Linear algebra, Probability | Violet |
+| SE Foundations | Stacked layers | Clean code, Design, Testing, Git | Teal |
+| Backend | Client → API → database | HTTP, Auth, APIs | Orange |
+| Databases | Small table with rows | SQL, Joins, Indexing, Transactions | Green |
+| Science (DOST JLSS) | Atom | Biology, Chemistry, Physics, Earth science | Pink |
+| English | Flashcard with a word and meaning | Vocabulary, Grammar, Reading | Amber |
+
+### Review and learning pages
+
+- **Review** has its own page. List due items oldest first, show when each was last practiced, and let the learner open an item. Show a clear empty state when nothing is due. The sidebar count matches the number of due items.
+- **Track** opens from a track card and lists ordered topics with their status (new, learning, done).
+- **Topic** offers Learn, Play, and Practice. Continue goes straight to the selected topic.
 
 ## Practice types
 Multiple choice, predict the output, and external problem links (LeetCode) with a status I set myself. No code runner in V1.
 
 ## Rules
 - A topic is **done** when its latest quiz score is 80% or higher. A DSA pattern is done when I score 80% on its quiz and solve 3 of its problems.
-- **Review list:** done topics not practiced for 7 days, oldest first.
+- **Review page:** include completed topics after 7 days without practice and DSA problems marked “needed help” after 3 days. Use the same due items for the list and the sidebar badge.
 - **Continue:** the last opened unfinished topic, else the first new one.
 
 ## Stack
@@ -74,7 +115,7 @@ React, TypeScript (strict), Vite, Tailwind, React Router, Zod, sql.js, Vitest. N
 2. Zod validates each one. A bad file fails the tests.
 3. One topic page renders any topic. Play widgets are chosen by a `widget` key.
 4. Quiz results go through one `progressStore` module, the only code that touches storage.
-5. Pure functions compute Continue and the review list from that data.
+5. Pure functions compute the Continue target and due items for the Review page and sidebar badge from that data.
 
 ## Topic fields
 DSA patterns also have: clues, invariant, problems (title, url, difficulty, hints, complexity).
@@ -90,13 +131,13 @@ id, track, title, order, prerequisites, explanation, widget, questions (prompt, 
 ## Milestones
 | # | Deliverable | Done when |
 |---|---|---|
-| M1 | Dashboard: Continue card, five track cards, progress bars, review list, using sample data | Works on phone and desktop, light and dark; `npm run check` passes |
-| M2 | Track and topic pages, content schema | One JSON topic renders; invalid file fails a test |
-| M3 | Quiz and progress | Score survives a refresh |
-| M4 | Real data on the dashboard | Continue and review rules have unit tests |
-| M5 | DSA pattern picker, drill page, binary search widget | I can choose a pattern, save a problem status, and step through a search including "not found" |
-| M6 | Other widgets and the two other DSA patterns, one per session | Each matches the table above |
-| M7 | Polish | Quality bar passes |
+| M1 | Dashboard with sample data, responsive sidebar, animated greeting header, daily message, Continue button, and seven illustrated track cards | Check the 3/2/1-column grid, both themes, keyboard access, reduced motion, and mobile menu. Continue and the cards open sample content. Review opens a separate placeholder page. `npm run check` passes. |
+| M2 | Track and topic pages, routing, and content schema | Each card opens its track. Continue opens a topic directly. One JSON topic renders and invalid content fails a test. |
+| M3 | Quiz and saved progress | Quiz scores, last opened topic, and practice dates survive a refresh. |
+| M4 | Connect Dashboard and the dedicated Review page to saved progress | Continue and track progress reflect saved activity. Test the Continue fallback, due dates, oldest-first order, empty state, and badge count. |
+| M5 | DSA pattern picker, drill page, binary search widget | I can choose a pattern, save a problem status, and step through a search including “not found”. Problems marked “needed help” appear on Review after 3 days. |
+| M6 | Other widgets and the two other DSA patterns, one per session | Each widget matches the interactive activity in the Tracks section. |
+| M7 | Polish Dashboard, navigation, Review, and learning pages | Check phone, tablet, and desktop layouts, both themes, keyboard navigation, and reduced motion against the quality bar. |
 | V2 | FastAPI + PostgreSQL for accounts and sync | I write the backend myself |
 
 ## Not in V1
