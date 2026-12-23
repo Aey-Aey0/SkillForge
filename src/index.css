@@ -1,1 +1,82 @@
-@import "tailwindcss" source("./");
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --font-sans: Inter, Arial, sans-serif;
+  --page: light-dark(#f8f9fb, #111215);
+  --primary: light-dark(#181a20, #f4f5f7);
+  --surface: light-dark(#fff, #1b1d21);
+  --sky-start: light-dark(#edf7ff, #18263b);
+  --sky-end: light-dark(#b8ddff, #1e4272);
+  --sky-copy: light-dark(#42536b, #c5d9f1);
+  --flame: light-dark(#cb5511, #ffa56d);
+  --robot-outline: light-dark(#235ba4, #9ecbff);
+  --robot-face: light-dark(#174883, #091e3a);
+  --robot-eyes: light-dark(#a5f7ff, #71e5ff);
+  --robot-armor: light-dark(#fff, #dceeff);
+  --robot-trim: light-dark(#78b7ff, #538ac3);
+  background: var(--page);
+  color: var(--primary);
+}
+
+.greeting-banner {
+  container-type: inline-size;
+  background: linear-gradient(to right, var(--sky-start), var(--sky-end));
+}
+
+.pixel-sky {
+  color: light-dark(#fff, #5075a5);
+}
+
+.pixel-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--robot-trim) 0.8px, transparent 1px) 0 0 / 5px 5px;
+  mask-image: linear-gradient(to right, transparent 36%, #0008);
+}
+
+.sky-robot {
+  width: 12rem;
+  left: 75%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+}
+
+@container (min-width: 40rem) {
+  .streak {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .greeting-copy, .lesson-action {
+    max-width: 62%;
+  }
+}
+
+@container (width < 52rem) {
+  .sky-robot {
+    width: 9rem;
+    left: 78%;
+    top: 58%;
+  }
+}
+
+@container (width < 40rem) {
+  .sky-robot {
+    width: min(8rem, 33cqi);
+    inset: auto 0 0 auto;
+    transform: none;
+  }
+
+  .clouds {
+    width: 44%;
+    height: 42%;
+  }
+
+  .lesson-action {
+    margin-right: min(6rem, 24cqi);
+    min-height: min(6rem, 24cqi);
+  }
+}

@@ -2,9 +2,17 @@
 
 ## Current milestone
 
-Step 1, project setup and documentation, completed on 2026-12-22. M1 dashboard implementation is pending. The app currently renders a single SkillForge heading.
+M1 is in progress. The static greeting banner was built on 2026-12-23 on `feature/header`, starting from the merge of PR #3 (`4c4a852`).
 
-## Completed
+## Static greeting banner
+
+- The local date, greeting and weekday message update at noon, 6 pm and midnight as needed. The timer pauses while the tab is hidden. Returning refreshes the banner, and unmounting clears the timer and listener.
+- The banner uses the system theme, static SVG artwork, AA, a sample five-day streak and Two pointers. Continue is disabled and skips keyboard focus. The visible “Lesson coming soon” note describes the button.
+- Vitest runs in `Asia/Manila`. The app still uses the device clock. At 7 am on December 23 in Manila, the new test checks that the visible date and HTML date both show December 23 while UTC is still on December 22.
+- On 2026-12-23, `npm run check` passed lint, strict type checking, six tests and the production build on Windows with the parent shell set to UTC. Fake timers also covered 11:59 am, noon, 5:59 pm, 6 pm, midnight, tab visibility and cleanup.
+- Checked the banner in Edge at phone, tablet and desktop widths, including 320px, and with 200% text sizing. The preview forced the compiled dark palette without changing the system setting. At 320px the date wraps beside the streak. Edge exposed Continue as disabled and the component test confirmed it cannot receive focus.
+
+## Completed setup
 
 - Verified the GitHub origin `Aey-Aey0/SkillForge` and matching local and remote tips on `ui/dashboard-cards` before setup.
 - Installed React, Vite and Tailwind CSS with a locked npm dependency tree. Added strict TypeScript, ESLint, Vitest, React Testing Library and jsdom.
@@ -19,7 +27,7 @@ Step 1, project setup and documentation, completed on 2026-12-22. M1 dashboard i
 - Track cards lead to a workspace, then topic selection and Learn, Play, Practice or Training. Continue goes directly to the target topic. Other screens await separate design approval.
 - Defer routing, content validation, storage and SQL dependencies until their features need them. The user owns the future backend.
 
-## Validation
+## Setup validation
 
 Ran on Windows with Node.js 24.21.0 and npm 11.19.0 on 2026-12-22.
 
@@ -40,9 +48,9 @@ No setup failures remain. The original prototype shows “+2” for Math for ML.
 
 ## Pending work
 
-- M1 includes the responsive sidebar, themes, greeting, robot, daily message, Continue shortcut and seven illustrated track cards with sample data.
+- M1 still needs the responsive sidebar and mobile navigation, theme switch, seven illustrated track cards, placeholder pages and sample destinations. Robot and sparkle motion and the working Continue shortcut were deferred from the static header.
 - Validate the dashboard in both themes, at the grid and navigation breakpoints, with keyboard input and reduced motion once it exists.
 
 ## Next logical task
 
-After a separate request, start M1 with the shared dashboard design tokens from [DESIGN.md](../DESIGN.md).
+Wait for a separate request before starting another part of M1.
