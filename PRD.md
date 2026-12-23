@@ -79,7 +79,7 @@ Each card shows, from top to bottom:
 
 1. A subject illustration.
 2. The track name as the largest text.
-3. Three or four topic chips. If topics are hidden, show the remaining count in a chip. For Math for ML, show Algebra, Trigonometry, Calculus, and “+2” for Linear algebra and Probability.
+3. Three or four chips generated from track data. When topics are hidden, reserve the last chip for `+N`. Calculate `N` by subtracting the number of visible topic labels from the total number of topics in the track. Omit the overflow chip when all topics are visible. For Math for ML, show Algebra, Trigonometry, Calculus, and “+3” for Analytic geometry, Linear algebra, and Probability and statistics.
 4. A small `Next: <current lesson>` line.
 5. A progress bar and matching text such as “4 of 12 topics”.
 
@@ -93,11 +93,29 @@ Each card shows, from top to bottom:
 | Science (DOST JLSS) | Atom | Biology, Chemistry, Physics, Earth science | Pink |
 | English | Flashcard with a word and meaning | Vocabulary, Grammar, Reading | Amber |
 
+### Track workspaces and learning activities
+
+**Dashboard → Track workspace → Topic selection → Learning activities**
+
+Selecting a track card opens a dedicated workspace for that track. Let the learner choose a topic before showing a lesson or question. The prototype's lesson modal is outside the approved navigation flow. The dashboard **Continue** button remains a shortcut straight to the target topic.
+
+Each workspace presents selectable topic cards in the suggested order, with each topic's status (new, learning, done). For **Math for ML**, show Algebra, Trigonometry, Analytic geometry, Calculus, Linear algebra, and Probability and statistics. The dashboard chips preview selected subjects. The workspace lists the full path.
+
+All seven tracks share this structure. Adapt the activities to the subject and keep the track-specific requirements above.
+
+| Activity | What the learner can do |
+| --- | --- |
+| Learn | Follow structured lessons and subtopics, use resources they provide, and study worked examples. |
+| Play | Explore interactive demonstrations, visualizations and simulations. |
+| Practice | Try exercises and quizzes for the selected topic, request hints and read explanations. |
+| Training | Repeat drills by category, choose a difficulty, mix problem sets and revisit weak topics. |
+
+Only the dashboard visual design is approved. Workspaces, topic selection, learning activities and other screens need separate design and approval.
+
 ### Review and learning pages
 
 - **Review** has its own page. List due items oldest first, show when each was last practiced, and let the learner open an item. Show a clear empty state when nothing is due. The sidebar count matches the number of due items.
-- **Track** opens from a track card and lists ordered topics with their status (new, learning, done).
-- **Topic** offers Learn, Play, and Practice. Continue goes straight to the selected topic.
+- **Track and topic pages** follow the workspace flow above. Keep the direct Continue shortcut available.
 
 ## Practice types
 Multiple choice, predict the output, and external problem links (LeetCode) with a status I set myself. No code runner in V1.
@@ -131,7 +149,7 @@ id, track, title, order, prerequisites, explanation, widget, questions (prompt, 
 ## Milestones
 | # | Deliverable | Done when |
 |---|---|---|
-| M1 | Dashboard with sample data, responsive sidebar, animated greeting header, daily message, Continue button, and seven illustrated track cards | Check the 3/2/1-column grid, both themes, keyboard access, reduced motion, and mobile menu. Continue and the cards open sample content. Review opens a separate placeholder page. `npm run check` passes. |
+| M1 | Dashboard with sample data, responsive sidebar, animated greeting header, daily message, Continue button, and seven illustrated track cards | Check the 3/2/1-column grid, both themes, keyboard access, reduced motion, and mobile menu. Use sample destinations for track workspaces and the direct Continue shortcut. Review opens a separate placeholder page. `npm run check` passes. |
 | M2 | Track and topic pages, routing, and content schema | Each card opens its track. Continue opens a topic directly. One JSON topic renders and invalid content fails a test. |
 | M3 | Quiz and saved progress | Quiz scores, last opened topic, and practice dates survive a refresh. |
 | M4 | Connect Dashboard and the dedicated Review page to saved progress | Continue and track progress reflect saved activity. Test the Continue fallback, due dates, oldest-first order, empty state, and badge count. |
@@ -145,7 +163,7 @@ Login, code execution, AI chat, leaderboards.
 
 ## How to work (for the agent)
 - First, set up everything yourself: the project, tests, and an `npm run check` command. Create `AGENTS.md` with these rules, plus `docs/PROGRESS.md`.
-- Build one milestone at a time, starting with M1. Show a short plan, then build.
+- Build one milestone at a time, starting with M1. Execute small, clearly defined tasks directly. Reserve planning and approval for significant architectural decisions, new dependencies, or unclear requirements.
 - Run the checks and report real results, including failures.
 - Explain what you built in short, easy English.
 - When I give you links, check them and use them in the right topic. Do not invent links or copy lesson or problem text.
