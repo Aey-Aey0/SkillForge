@@ -2,7 +2,14 @@
 
 ## Current milestone
 
-M1 is in progress. The static greeting banner was built on 2026-12-23 on `feature/header`, starting from the merge of PR #3 (`4c4a852`).
+M1 is in progress. The greeting banner on `feature/header` was built on 2026-12-23 after the merge of PR #3 (`4c4a852`). Header animation was added on 2026-12-24.
+
+## Header animation
+
+- CSS moves the robot sideways over eight seconds. It floats, blinks and the stars twinkle on four-second cycles. Only the eyes blink. Reduced motion keeps all artwork still.
+- The robot travels 30px left and 10px up on wide banners, 15px and 5px below 52rem, and 6px and 2px below 40rem. At large text sizes on narrow phones, extra space keeps the robot inside the rounded corner.
+- On 2026-12-24, `npm.cmd run check` passed lint, strict type checking, all six tests and the production build.
+- A temporary headless Edge check sampled the animation at six points in 80 combinations of ten widths from 305px to 1440px, both themes, 100% and 200% text sizes and both motion preferences. The robot stayed clear of the text, button and rounded edge. Tab skipped the artwork and disabled button.
 
 ## Static greeting banner
 
@@ -44,11 +51,13 @@ Ran on Windows with Node.js 24.21.0 and npm 11.19.0 on 2026-12-22.
 
 ## Known issues and limits
 
+At 320px with 200% text, the greeting and Continue label wrap mid-word. All text remains visible.
+
 No setup failures remain. The original prototype shows “+2” for Math for ML. The PRD and design guide specify “+3” because three of the six topics are hidden. Calculate the count from the track data.
 
 ## Pending work
 
-- M1 still needs the responsive sidebar and mobile navigation, theme switch, seven illustrated track cards, placeholder pages and sample destinations. Robot and sparkle motion and the working Continue shortcut were deferred from the static header.
+- M1 still needs the responsive sidebar and mobile navigation, theme switch, seven illustrated track cards, placeholder pages, sample destinations and the working Continue shortcut.
 - Validate the dashboard in both themes, at the grid and navigation breakpoints, with keyboard input and reduced motion once it exists.
 
 ## Next logical task

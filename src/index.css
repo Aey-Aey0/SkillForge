@@ -37,10 +37,52 @@
 }
 
 .sky-robot {
+  --sway: -30px;
+  --float: -10px;
   width: 12rem;
   left: 75%;
   top: 52%;
   transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .robot-body {
+    animation: robot-sway 8s ease-in-out infinite, robot-float 4s ease-in-out infinite;
+  }
+
+  .robot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: robot-blink 4s linear infinite;
+  }
+
+  .sky-sparkles {
+    animation: sparkle-twinkle 4s ease-in-out infinite;
+  }
+
+  @container (min-width: 40rem) {
+    .sparkle-layer {
+      /* Center the fixed stars around the midpoint of the robot's travel. */
+      translate: calc(var(--sway) / 2);
+    }
+  }
+}
+
+@keyframes robot-sway {
+  50% { translate: var(--sway) 0; }
+}
+
+@keyframes robot-float {
+  50% { transform: translateY(var(--float)); }
+}
+
+@keyframes robot-blink {
+  68%, 74% { transform: scaleY(1); }
+  71% { transform: scaleY(0.15); }
+}
+
+@keyframes sparkle-twinkle {
+  50% { opacity: 0.28; }
 }
 
 @container (min-width: 40rem) {
@@ -57,6 +99,8 @@
 
 @container (width < 52rem) {
   .sky-robot {
+    --sway: -15px;
+    --float: -5px;
     width: 9rem;
     left: 78%;
     top: 58%;
@@ -65,8 +109,11 @@
 
 @container (width < 40rem) {
   .sky-robot {
+    --sway: -6px;
+    --float: -2px;
     width: min(8rem, 33cqi);
-    inset: auto 0 0 auto;
+    /* Keep the robot inside the rounded corner when text is enlarged. */
+    inset: auto 0 max(0px, 1.5rem - 22cqi) auto;
     transform: none;
   }
 
