@@ -6,6 +6,9 @@
   --page: light-dark(#f8f9fb, #111215);
   --primary: light-dark(#181a20, #f4f5f7);
   --surface: light-dark(#fff, #1b1d21);
+  --muted: light-dark(#555b66, #b8bdc6);
+  --border: light-dark(#dfe1e6, #35383e);
+  --chip: light-dark(#f2f3f5, #2a2d33);
   --sky-start: light-dark(#edf7ff, #18263b);
   --sky-end: light-dark(#b8ddff, #1e4272);
   --sky-copy: light-dark(#42536b, #c5d9f1);
@@ -17,6 +20,91 @@
   --robot-trim: light-dark(#78b7ff, #538ac3);
   background: var(--page);
   color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.nav-control {
+  @apply grid min-h-11 min-w-11 shrink-0 cursor-pointer place-items-center rounded-xl;
+  color: var(--muted);
+}
+
+.nav-item {
+  @apply relative flex min-h-11 w-full shrink-0 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium;
+  color: var(--muted);
+}
+
+[data-compact="true"] .nav-item {
+  @apply justify-center px-0;
+}
+
+.nav-control:hover, .nav-item[aria-current="page"] {
+  background: var(--chip);
+  color: var(--primary);
+}
+
+.nav-item[aria-current="page"] {
+  @apply font-semibold;
+}
+
+:root:has(#mobile-menu[open]) {
+  overflow: hidden;
+}
+
+#mobile-menu nav {
+  container-type: inline-size;
+  width: min(18rem, max(86%, 100% - 2.75rem));
+  padding-inline: min(1rem, 5vw);
+}
+
+/* Preserve readable labels when text zoom leaves little room for icons. */
+@container (width < 10rem) {
+  #mobile-menu .nav-item {
+    @apply gap-2 px-1;
+  }
+
+  #mobile-menu .nav-item svg {
+    display: none;
+  }
+}
+
+#mobile-menu::backdrop {
+  background: rgb(0 0 0 / 37%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-menu {
+    transition: display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+
+  #mobile-menu nav {
+    transition: translate 200ms ease;
+  }
+
+  #mobile-menu::backdrop {
+    transition: opacity 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+
+  #mobile-menu:not([open]) nav {
+    translate: -100%;
+  }
+
+  #mobile-menu:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    #mobile-menu[open] nav {
+      translate: -100%;
+    }
+
+    #mobile-menu[open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
 
 .greeting-banner {

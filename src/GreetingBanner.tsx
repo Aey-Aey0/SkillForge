@@ -26,7 +26,7 @@ export default function GreetingBanner({ name, streakDays, lesson }: GreetingBan
         </span>
       </div>
       <div className="greeting-copy mt-2 wrap-anywhere">
-        <h1 className="text-[clamp(1.75rem,1.25rem+2vw,3rem)] leading-tight font-semibold tracking-tight">
+        <h1 id="dashboard" tabIndex={-1} className="scroll-mt-32 text-[clamp(1.75rem,1.25rem+2vw,3rem)] leading-tight font-semibold tracking-tight">
           {greeting}, {name}
         </h1>
         <p className="mt-2 text-base text-(color:--sky-copy)">{message}</p>
