@@ -2,10 +2,11 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import Brand from './Brand'
 import NavigationIcon from './NavigationIcon'
 import NavigationPanel from './NavigationPanel'
+import type { Theme } from './useTheme'
 
 function containTab(event: KeyboardEvent<HTMLDialogElement>) {
   if (event.key !== 'Tab') return
-  const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:enabled, a[href]')
+  const controls = event.currentTarget.querySelectorAll<HTMLElement>(':is(button:enabled, a[href])')
   const first = controls[0]
   const last = controls[controls.length - 1]
   if (event.target === (event.shiftKey ? first : last)) {
@@ -15,12 +16,14 @@ function containTab(event: KeyboardEvent<HTMLDialogElement>) {
   }
 }
 
-export default function MobileMenu({ reviewsDue }: { reviewsDue: number }) {
+export default function MobileMenu({ reviewsDue, theme }: { reviewsDue: number; theme: Theme }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
 
   function openMenu() {
     dialog.current?.showModal()
+    closeButton.current?.focus()
     setOpen(true)
   }
 
@@ -46,8 +49,8 @@ export default function MobileMenu({ reviewsDue }: { reviewsDue: number }) {
           if (event.target === event.currentTarget) closeMenu()
         }}
       >
-        <NavigationPanel reviewsDue={reviewsDue} onNavigate={closeMenu}>
-          <button type="button" className="nav-control" aria-label="Close menu" onClick={closeMenu}>
+        <NavigationPanel reviewsDue={reviewsDue} theme={theme} onNavigate={closeMenu}>
+          <button ref={closeButton} type="button" className="nav-control" aria-label="Close menu" onClick={closeMenu}>
             <NavigationIcon name="close" />
           </button>
         </NavigationPanel>
