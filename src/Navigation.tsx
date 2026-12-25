@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import MobileMenu from './MobileMenu'
 import NavigationIcon from './NavigationIcon'
 import NavigationPanel from './NavigationPanel'
+import { useTheme } from './useTheme'
 
 export default function Navigation({ reviewsDue }: { reviewsDue: number }) {
+  const theme = useTheme()
   // Match Tailwind's lg breakpoint, including the browser's default font size.
   const [desktopQuery] = useState(() => window.matchMedia?.('(min-width: 64rem)'))
   const [desktop, setDesktop] = useState(desktopQuery?.matches ?? true)
@@ -32,7 +34,7 @@ export default function Navigation({ reviewsDue }: { reviewsDue: number }) {
     <div ref={region} className="shrink-0">
       {desktop ? (
         <aside className={`sticky top-0 h-dvh ${compact ? 'w-20' : 'w-56'}`}>
-          <NavigationPanel reviewsDue={reviewsDue} compact={compact}>
+          <NavigationPanel reviewsDue={reviewsDue} compact={compact} theme={theme}>
             <button
               type="button" className="nav-control aria-[expanded=false]:rotate-180"
               aria-controls="navigation" aria-expanded={!compact} aria-label={action} title={action}
@@ -43,7 +45,7 @@ export default function Navigation({ reviewsDue }: { reviewsDue: number }) {
           </NavigationPanel>
         </aside>
       ) : (
-        <MobileMenu reviewsDue={reviewsDue} />
+        <MobileMenu reviewsDue={reviewsDue} theme={theme} />
       )}
     </div>
   )

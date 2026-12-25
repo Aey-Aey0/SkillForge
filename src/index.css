@@ -9,6 +9,7 @@
   --muted: light-dark(#555b66, #b8bdc6);
   --border: light-dark(#dfe1e6, #35383e);
   --chip: light-dark(#f2f3f5, #2a2d33);
+  --track: light-dark(#e8eaee, #34383f);
   --sky-start: light-dark(#edf7ff, #18263b);
   --sky-end: light-dark(#b8ddff, #1e4272);
   --sky-copy: light-dark(#42536b, #c5d9f1);
@@ -41,9 +42,13 @@
   @apply justify-center px-0;
 }
 
-.nav-control:hover, .nav-item[aria-current="page"] {
+.nav-control:hover, .nav-item[role="switch"]:hover, .nav-item[aria-current="page"] {
   background: var(--chip);
   color: var(--primary);
+}
+
+[data-compact="true"] [role="switch"][aria-checked="true"] svg {
+  fill: currentColor;
 }
 
 .nav-item[aria-current="page"] {

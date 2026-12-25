@@ -4,6 +4,13 @@
 
 M1 is in progress. The greeting banner on `feature/header` was built on 2026-12-23 after the merge of PR #3 (`4c4a852`). Header animation was added on 2026-12-24.
 
+## Theme switch
+
+- On 2026-12-25, Dark mode was added below Settings in the sidebar and mobile drawer. In the compact sidebar, the moon fills when dark mode is on. The switch keeps its accessible name and checked state in all layouts.
+- The app follows the system theme until the first manual choice. That choice applies to the page, artwork and browser controls, survives layout changes and resets on reload. No preference is written to storage.
+- Enter and Space toggle the switch without closing the drawer. Reduced motion disables the sliding transition. On short screens the drawer explicitly focuses Close so Shift+Tab can reach Dark mode even when the navigation scrolls.
+- `npm.cmd run check` passed lint, strict type checking, all ten tests and the production build. Headless Edge verified the system preference, manual changes and keyboard controls. The switch passed 56 combinations of seven widths from 320px to 1280px, both themes, 100% and 200% text and both motion preferences. A separate 320×480 check confirmed Shift+Tab brings the switch into view at 200% text.
+
 ## Responsive navigation
 
 - On 2026-12-25, the sidebar was added at `lg` (64rem) and above. It stays visible when collapsed to icons and keeps the Review badge and accessible labels.
@@ -65,7 +72,7 @@ No setup failures remain. The original prototype shows “+2” for Math for ML.
 
 ## Pending work
 
-- M1 still needs the theme switch, seven illustrated track cards, placeholder pages, sample destinations and the working Continue shortcut.
+- M1 still needs seven illustrated track cards, placeholder pages, sample destinations and the working Continue shortcut.
 - Validate the dashboard in both themes, at the grid and navigation breakpoints, with keyboard input and reduced motion once it exists.
 
 ## Next logical task
