@@ -4,6 +4,14 @@
 
 M1 is in progress. The greeting banner on `feature/header` was built on 2026-12-23 after the merge of PR #3 (`4c4a852`). Header animation was added on 2026-12-24.
 
+## Responsive navigation
+
+- On 2026-12-25, the sidebar was added at `lg` (64rem) and above. It stays visible when collapsed to icons and keeps the Review badge and accessible labels.
+- Below `lg`, the menu button opens a modal drawer. Escape, Close and outside clicks return focus to the opener. Dashboard closes the drawer and focuses the greeting. Reduced motion disables the drawer and backdrop transitions.
+- Dashboard is the only live link. Review shows three sample items due. Review, Progress and Settings remain disabled until their pages are built.
+- `npm.cmd run check` passed lint, strict type checking, all nine tests and the production build. Three new tests cover the compact sidebar, drawer clicks, Tab order and focus across layout changes.
+- Headless Edge verified keyboard navigation, dismissal, focus restoration and resizing with the drawer open. Layout checks covered 320, 375, 639, 640, 900, 1023, 1024 and 1280px in both themes, with 100% and 200% text and both motion preferences. At 320px with 200% text, the drawer now shows the logo without the wordmark and keeps the navigation labels readable.
+
 ## Header animation
 
 - CSS moves the robot sideways over eight seconds. It floats, blinks and the stars twinkle on four-second cycles. Only the eyes blink. Reduced motion keeps all artwork still.
@@ -57,7 +65,7 @@ No setup failures remain. The original prototype shows “+2” for Math for ML.
 
 ## Pending work
 
-- M1 still needs the responsive sidebar and mobile navigation, theme switch, seven illustrated track cards, placeholder pages, sample destinations and the working Continue shortcut.
+- M1 still needs the theme switch, seven illustrated track cards, placeholder pages, sample destinations and the working Continue shortcut.
 - Validate the dashboard in both themes, at the grid and navigation breakpoints, with keyboard input and reduced motion once it exists.
 
 ## Next logical task
